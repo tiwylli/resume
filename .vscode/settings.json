@@ -1,0 +1,25 @@
+{
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoBuild.onSave.files.ignore": [
+    "**/archive/**"
+  ],
+  "latex-workshop.latex.build.fromFolder": ".",
+  "latex-workshop.latex.recipe.default": "Build resume variants",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Build resume variants",
+      "tools": [
+        "make-resumes"
+      ]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "make-resumes",
+      "command": "make",
+      "args": []
+    }
+  ],
+  "latex-workshop.latex.outDir": "%DIR%/../build",
+  "latex-workshop.latex.auxDir": "%DIR%/../build"
+}
