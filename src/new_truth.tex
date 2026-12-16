@@ -12,6 +12,14 @@ right=0.5in]{geometry}              % specify right page margin
 \usepackage{enumitem}               % enable lists for bullet points: itemize and \item
 \usepackage[hidelinks]{hyperref}    % format hyperlinks
 \usepackage{titlesec}               % enable section title customization
+\ifdefined\cvFrench
+      \usepackage[acadian]{babel}
+      \frenchbsetup{StandardLists}
+      \hypersetup{pdflang={fr-CA}}
+      \newcommand{\cvText}[2]{#2}
+\else
+      \newcommand{\cvText}[2]{#1}
+\fi
 \raggedright                        % disable text justification
 \pagestyle{empty}                   % disable page numbering
 
@@ -24,7 +32,7 @@ right=0.5in]{geometry}              % specify right page margin
 
 % format bullet points: size, white space above and below, white space between bullets
 \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
-\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=7pt} %%% Test various topsep values to fix vertical spacing errors
+\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=\cvText{7pt}{5.5pt}}
 
 % resume starts here
 \begin{document}
@@ -99,44 +107,57 @@ right=0.5in]{geometry}              % specify right page margin
 
 % \textbf{Job Title,} \href{https://www.fstl1992.com/}{Company} -- City, ST \hfill XXXX -- XXXX \\
 % \vspace{-9pt}
-\section*{Experience}
+\section*{\cvText{Experience}{Expérience}}
 
 \ifdefined\cvResearch
-      \textbf{Computer Vision Research Developer,} {Zebra Technologies} -- Montreal, QC \hfill Oct. 2025 -- Present \\
+      \textbf{\cvText{Computer Vision Research Developer}{Chercheur en vision par ordinateur},}
+      {Zebra Technologies} -- \cvText{Montreal}{Montréal}, QC
+      \hfill \cvText{Oct.}{oct.} 2025 -- \cvText{Present}{aujourd’hui} \\
       \vspace{-9pt}
       \begin{itemize}
-            \item Researching MDE and 3D reconstruction for industrial applications using deep
-                  learning and computer vision.
+            \item \cvText{Researching MDE and 3D reconstruction for industrial applications using deep
+                  learning and computer vision.}{Recherche en vision par ordinateur et en apprentissage profond
+                  pour l’estimation monoculaire de la profondeur et la reconstruction 3D en milieu industriel.}
       \end{itemize}
 \fi
 
-\textbf{Vision \& Graphics Researcher,} {CVG Kawasaki Lab, Kyushu University} -- Fukuoka, JP \hfill May 2024 -- Sept. 2025 \\
+\textbf{\cvText{Vision \& Graphics Researcher}{Chercheur en vision et infographie},}
+\cvText{CVG Kawasaki Lab, Kyushu University}{Labo CVG Kawasaki, Univ. de Kyushu} -- Fukuoka, JP
+\hfill \cvText{May}{mai} 2024 -- \cvText{Nov.}{nov.} 2025 \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Published \textbf{DCCVT} to International Conference on 3D Vision
-            (\textbf{3DV}).
+      \item \cvText{Published \textbf{DCCVT} to International Conference on 3D Vision
+            (\textbf{3DV}).}{Publication de \textbf{DCCVT} à l’International Conference on 3D Vision (\textbf{3DV}).}
 \end{itemize}
 
-\textbf{Computer Vision Research Developer,} {Zebra Technologies} -- Montreal, QC \hfill May 2023 -- Aug. 2023 \\
+\textbf{\cvText{Computer Vision Research Developer}{Développeur R-D en vision par ordinateur},}
+{Zebra Technologies} -- \cvText{Montreal}{Montréal}, QC \hfill \cvText{May}{mai} 2023 -- \cvText{Aug.}{août} 2023 \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Developed a \textbf{Python} pipeline tool to augment barcode datasets using
+      \item \cvText{Developed a \textbf{Python} pipeline tool to augment barcode datasets using
             \textbf{C++} and the Matrox Imaging Library to create test files and run
-            benchmarks on different AI models and algorithms, making it 15x more efficient.
-      \item Captured real-world hazmat label data, built and augmented a dataset, and
+            benchmarks on different AI models and algorithms, reducing costs 15-fold.}{Chaîne d’augmentation
+            de données de codes-barres (\textbf{Python}, \textbf{C++}, Matrox Imaging Library) générant des
+            fichiers de test et évaluant des modèles et algorithmes d’IA. Coûts divisés par 15.}
+      \item \cvText{Captured real-world hazmat label data, built and augmented a dataset, and
             trained an \textbf{RTMDet/YOLO} model to accurately recognize labels in video
-            feeds with 98.2\% accuracy.
+            feeds with 98.2\% accuracy.}{Collecte d’images d’étiquettes de matières dangereuses en conditions
+            réelles, création et augmentation du jeu de données, et entraînement d’un modèle \textbf{RTMDet/YOLO}
+            avec 98,2~\% de bonnes prédictions sur des flux vidéo.}
 \end{itemize}
 
-\textbf{Analyst Programmer,} {Loto-Québec (Technologies Nter)} -- Montreal, QC \hfill Jan. 2022 -- Apr. 2022 \\
+\textbf{\cvText{Analyst Programmer}{Analyste-programmeur},} {Loto-Québec (Technologies Nter)} -- \cvText{Montreal}{Montréal}, QC
+\hfill \cvText{Jan.}{janv.} 2022 -- \cvText{Apr.}{avr.} 2022 \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Developed and improved the performance of several \textbf{Vue.js} components,
-            resulting in a fluid and responsive UI.
-      \item Proposed a \textbf{Bootstrap} and \textbf{CSS} typography solution, resulting
-            in a responsive and dynamic UX.
-      \item Implemented improvements to Agile practices within the team, leading to the
-            adoption of story points.
+      \item \cvText{Developed and improved the performance of several \textbf{Vue.js} components,
+            resulting in a fluid and responsive UI.}{Développement et optimisation de composants \textbf{Vue.js}
+            pour une interface fluide et adaptative.}
+      \item \cvText{Proposed a \textbf{Bootstrap} and \textbf{CSS} typography solution, resulting
+            in a responsive and dynamic UX.}{Typographie proposée avec \textbf{Bootstrap} et \textbf{CSS}
+            pour une expérience Web dynamique et adaptative.}
+      \item \cvText{Implemented improvements to Agile practices within the team, leading to the
+            adoption of story points.}{Amélioration des pratiques agiles de l’équipe, qui a adopté les points d’effort.}
 \end{itemize}
 
 % \ifdefined\cvEngineering
@@ -152,29 +173,40 @@ right=0.5in]{geometry}              % specify right page margin
 %       \end{itemize}
 % \fi
 
-\textbf{Junior Developer,} {Vokeso (Gold Microsoft Partner)} -- Montreal, QC \hfill May 2021 -- Aug. 2021 \\
+\textbf{\cvText{Junior Developer}{Développeur junior},}
+{Vokeso (\cvText{Gold Microsoft Partner}{partenaire Microsoft Gold})} -- \cvText{Montreal}{Montréal}, QC
+\hfill \cvText{May}{mai} 2021 -- \cvText{Aug.}{août} 2021 \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Developed Dynamics 365 extensions (\textbf{C/AL}) and a full-stack web
+      \item \cvText{Developed Dynamics 365 extensions (\textbf{C/AL}) and a full-stack web
             application (\textbf{React.js, PHP, MSSQL}), while managing containerized
-            database infrastructure using \textbf{Docker} and \textbf{Azure}.
+            database infrastructure using \textbf{Docker} and \textbf{Azure}.}{Développement d’extensions
+            Dynamics 365 (\textbf{C/AL}) et d’une application Web complète (\textbf{React.js, PHP, MSSQL}).
+            Gestion de bases de données en conteneurs avec \textbf{Docker} et \textbf{Azure}.}
 \end{itemize}
 
 \vspace{-18.5pt}
 
-\section*{Leadership}
-\textbf{SWE Representative Administrator,} {Association Étudiante ÉTS} -- Montreal, QC \hfill Sept. 2021 -- May 2024 \\
+\section*{\cvText{Leadership}{Engagement}}
+\textbf{\cvText{SWE Representative Administrator}{Administrateur et représentant du génie logiciel},}
+\cvText{Association Étudiante ÉTS}{AÉÉTS} -- \cvText{Montreal}{Montréal}, QC
+\hfill \cvText{Sept.}{sept.} 2021 -- \cvText{May}{mai} 2024 \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Sat on AÉÉTS board of directors, managing a 1M\$ budget and organized
-            activities for SWE students
+      \item \cvText{Sat on AÉÉTS board of directors, managing a 1M\$ budget and organized
+            activities for SWE students}{Participation au conseil d’administration de l’Association étudiante
+            de l’ÉTS, gestion d’un budget de 1~M\$ et organisation d’activités pour la communauté étudiante
+            en génie logiciel.}
 \end{itemize}
 
-\textbf{Technology Application Technician,} {ÉTS} -- Montreal, QC \hfill Sept. 2021 -- May 2024 \\
+\textbf{\cvText{Technology Application Technician}{Technicien en applications technologiques},}
+{ÉTS} -- \cvText{Montreal}{Montréal}, QC
+\hfill \cvText{Sept.}{sept.} 2021 -- \cvText{May}{mai} 2024 \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Tutored students for their mechanical, electrical and optical physics lab
-            activities (ING150, PHY332, PHY335)
+      \item \cvText{Tutored students for their mechanical, electrical and optical physics lab
+            activities (ING150, PHY332, PHY335)}{Tutorat en laboratoires de physique mécanique, électrique
+            et optique (ING150, PHY332 et PHY335).}
 \end{itemize}
 
 %\textbf{Scout Leader,} {274e groupe scout St-Ephrem} -- Laval, Qc \hfill September 2007 -- December 2023 \\
@@ -186,39 +218,50 @@ right=0.5in]{geometry}              % specify right page margin
 \vspace{-18.5pt}
 
 % projects section
-\section*{Publications \& Projects}
-\textbf{DCCVT: Differentiable Clipped Centroidal Voronoi Tessellation} $|$ \emph{Pytorch} \hfill \href{https://github.com/tiwylli/DCCVT}{github.com/tiwylli/DCCVT} \\
+\section*{\cvText{Publications \& Projects}{Publications et projets}}
+\textbf{DCCVT: Differentiable Clipped Centroidal Voronoi Tessellation} $|$ \emph{\cvText{Pytorch}{PyTorch}}
+\hfill \href{https://github.com/tiwylli/DCCVT}{github.com/tiwylli/DCCVT} \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Novel framework for paving Voronoi diagrams with differentiable clipped
+      \item \cvText{Novel framework for paving Voronoi diagrams with differentiable clipped
             centroids to extract high-quality meshes from SDF using \textbf{PyTorch},
-            outperforming SotA marching tetrahedra and Voronoi-based methods.
+            outperforming SotA marching tetrahedra and Voronoi-based methods.}{Maillages de haute qualité
+            extraits de champs de distance signée (\textbf{PyTorch}) par pavage de Voronoï à centroïdes
+            tronqués différentiables, surpassant les méthodes à tétraèdres progressifs ou à base de Voronoï.}
 \end{itemize}
 
 \textbf{Voronoify} $|$ \emph{Python, CUDA C++, Rust} \hfill \href{https://github.com/tiwylli/voronoify}{github.com/tiwylli/voronoify} \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Engineered multiple high-performance implementations of a Voronoi image
+      \item \cvText{Engineered multiple high-performance implementations of a Voronoi image
             generator, targeting CPU, multi-core CPU, and GPU architectures to analyze
-            performance trade-offs.
-      \item Developed a native CUDA C++ solution using the Jump Flooding Algorithm (JFA)
+            performance trade-offs.}{Conception de plusieurs versions à hautes performances d’un générateur
+            d’images de Voronoï pour comparer les compromis entre processeurs monocœurs, multicœurs et GPU.}
+      \item \cvText{Developed a native CUDA C++ solution using the Jump Flooding Algorithm (JFA)
             for labeling and a custom parallel reduction kernel for color averaging,
-            eliminating host-device transfer bottlenecks. \ifdefined\cvEngineering
+            eliminating host-device transfer bottlenecks.}{Solution native C++ avec CUDA : étiquetage par
+            Jump Flooding Algorithm (JFA) et moyennes de couleurs par noyau de réduction parallèle sur mesure,
+            sans goulot d’étranglement des transferts hôte-GPU.}
+      \ifdefined\cvEngineering
       \item Built a memory-safe, parallel version in Rust with Rayon, providing an
             alternative for systems without a GPU. \fi
 \end{itemize}
 
-\textbf{Rendering Engine – Monte Carlo Path Tracer} $|$ \emph{Rust, Python, Blender} \hfill \href{https://github.com/tiwylli/PBR-Engine}{github.com/tiwylli/PBR-Engine} \\
+\textbf{\cvText{Rendering Engine – Monte Carlo Path Tracer}{Moteur de rendu -- Tracé de chemins Monte-Carlo}}
+$|$ \emph{Rust, Python, Blender} \hfill \href{https://github.com/tiwylli/PBR-Engine}{github.com/tiwylli/PBR-Engine} \\
 \vspace{-9pt}
 \begin{itemize}
-      \item Implemented a physically based Monte Carlo path tracer featuring Multiple
+      \item \cvText{Implemented a physically based Monte Carlo path tracer featuring Multiple
             Importance Sampling (MIS) and Next-Event Estimation (NEE), extending light
             transport support to homogeneous participating media via Henyey–Greenstein
-            phase functions.
+            phase functions.}{Traceur de chemins Monte-Carlo à base physique avec MIS et NEE, prenant en charge
+            le transport de lumière en milieux participants homogènes via les fonctions de phase de Henyey--Greenstein.}
             %  \item Architected a comprehensive Principled BSDF system supporting GGX microfacet distribution, anisotropy, and clearcoat layers, enabling realistic rendering of complex surfaces like car paint and translucent materials.
-      \item Engineered a hybrid intersection pipeline combining standard mesh traversal
+      \item \cvText{Engineered a hybrid intersection pipeline combining standard mesh traversal
             with ray-marched Signed Distance Fields accelerated by Bounding Volume
-            Hierarchies, integrated with Intel OIDN for denoising.
+            Hierarchies, integrated with Intel OIDN for denoising.}{Intersections hybrides par parcours de
+            maillages et progression par pas dans des champs de distance signée, accélération par hiérarchies
+            de volumes englobants (BVH) et débruitage intégré via Intel OIDN.}
 \end{itemize}
 
 % \textbf{Rendering Engine – Monte Carlo Path Tracer} \hfill \href{}{} \\
@@ -248,14 +291,17 @@ right=0.5in]{geometry}              % specify right page margin
 \vspace{-18.5pt}
 
 % education section
-\section*{Education}
+\section*{\cvText{Education}{Formation}}
 \ifdefined\cvResearch
-      \textbf{École de Technologie Supérieure (ÉTS)} -- PhD in Computer Vision \& Graphics \hfill December 2028 \\
+      \textbf{\cvText{École de Technologie Supérieure (ÉTS)}{ÉTS}} --
+      \cvText{PhD in Computer Vision \& Graphics}{Doctorat en génie -- vision par ordinateur et infographie}
+      \hfill \cvText{December 2028}{prév. déc. 2028} \\
 \fi
 \ifdefined\cvEngineering
       \textbf{École de Technologie Supérieure (ÉTS)} -- M.Sc.A in Information Technology Engineering \hfill December 2025 \\
 \fi
-\textbf{École de Technologie Supérieure (ÉTS)} -- B.Eng. in Software Engineering \hfill August 2024
+\textbf{\cvText{École de Technologie Supérieure}{École de technologie supérieure} (ÉTS)} --
+\cvText{B.Eng. in Software Engineering}{Baccalauréat en génie logiciel} \hfill \cvText{August}{août} 2024
 
 \end{document}
 

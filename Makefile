@@ -1,18 +1,17 @@
 LATEXMK := latexmk
 LATEX_FLAGS := -pdf -synctex=1 -interaction=nonstopmode -halt-on-error -cd -outdir=../build
 
-VARIANTS := engineering research
+VARIANTS := engineering research research-fr
+VARIANT_SOURCES := $(addprefix src/,$(addsuffix .tex,$(VARIANTS)))
 SHARED_SOURCE := src/new_truth.tex
 BUILD_PDFS := $(addprefix build/,$(addsuffix .pdf,$(VARIANTS)))
 OUTPUT_PDFS := $(addprefix output/,$(addsuffix .pdf,$(VARIANTS)))
 
-.PHONY: all engineering research clean
+.PHONY: all $(VARIANTS) clean
 
 all: $(OUTPUT_PDFS)
 
-engineering: output/engineering.pdf
-
-research: output/research.pdf
+$(VARIANTS): %: output/%.pdf
 
 $(BUILD_PDFS): build/%.pdf: src/%.tex $(SHARED_SOURCE) | build
 	$(LATEXMK) $(LATEX_FLAGS) $<
@@ -24,5 +23,4 @@ build output:
 	mkdir -p $@
 
 clean:
-	$(LATEXMK) -C -cd -outdir=../build src/engineering.tex
-	$(LATEXMK) -C -cd -outdir=../build src/research.tex
+	$(LATEXMK) -C -cd -outdir=../build $(VARIANT_SOURCES)
