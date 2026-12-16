@@ -22,9 +22,12 @@ right=0.5in]{geometry}              % specify right page margin
       \hypersetup{pdflang={en}}
       \newcommand{\cvText}[2]{#1}
 \fi
+\newsavebox{\cvDateBox}
 \newcommand{\cvDatedEntry}[2]{%
+      \sbox{\cvDateBox}{#2}%
       \BeginAccSupp{method=pdfstringdef,unicode,ActualText={#1\space\textbar{}\space#2}}%
-      #1\hfill\mbox{#2}%
+      \parbox[t]{\dimexpr\linewidth-\wd\cvDateBox-.75em\relax}{\raggedright #1}%
+      \hfill\usebox{\cvDateBox}%
       \EndAccSupp{}%
 }
 \ifdefined\cvResearch
@@ -38,11 +41,12 @@ right=0.5in]{geometry}              % specify right page margin
 \pdfgentounicode=1
 
 % format section headings: bolding, size, white space above and below
-\titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule\vspace{-6.5pt}]
+\titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
 
 % format bullet points: size, white space above and below, white space between bullets
 \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
-\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=\ifdefined\cvResearch 4.5pt\else 7pt\fi}
+\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=4.5pt}
 
 % resume starts here
 \begin{document}
@@ -55,36 +59,30 @@ right=0.5in]{geometry}              % specify right page margin
 % contact information
 \centerline{\href{mailto:wylliam.cantin.charawi@gmail.com}{wylliam.cantin.charawi@gmail.com} | \href{https://wylliamcantincharawi.dev/}{wylliamcantincharawi.dev} | 438-345-4771}
 
-\vspace{-10pt}
-
 % % skills section
 % \section*{Skills}
 % \textbf{CAD:} Siemens NX, CATIA V5, SolidWorks \\
 % \textbf{Analysis:} Thermal Desktop, Abaqus, LS-DYNA, STAR-CCM+
 
-\ifdefined\cvResearch
-      \section*{\cvText{Technical Skills}{Compétences techniques}}
-      {\small
-            \textbf{\cvText{Languages}{Langages}:} Python, C++, Rust, Bash, TypeScript
-            \textbar{} \textbf{\cvText{Agentic AI workflows}{Flux de travail d’IA agentique}:} OpenAI Codex \\
-            \textbf{\cvText{Computer vision}{Vision}:}
-            \cvText{3D reconstruction, multi-view geometry, depth estimation, stereo vision, camera calibration}
-                  {Reconstruction 3D, géométrie multivue, estimation de profondeur, stéréovision, étalonnage de caméras} \\
-            \textbf{\cvText{Graphics}{Infographie}:}
-            \cvText{Differentiable rendering, geometry processing, surface reconstruction, implicit representations}
-                  {Rendu différentiable, traitement géométrique, reconstruction de surfaces, représentations implicites} \\
-            \textbf{\cvText{Machine learning}{Apprentissage automatique}:}
-            \cvText{Deep learning, vision transformers, diffusion models, generative modeling}
-                  {Apprentissage profond, transformeurs visuels, modèles de diffusion, modèles génératifs} \\
-            \textbf{\cvText{Scientific computing}{Calcul scientifique}:}
-            \cvText{Computational geometry, numerical optimization, GPU programming (CUDA), parallel computing}
-                  {Géométrie algorithmique, optimisation numérique, programmation GPU (CUDA), calcul parallèle} \\
-            \textbf{\cvText{Tools}{Outils}:}
-            PyTorch, OpenCV, Open3D, NumPy, SciPy, Blender, Git, Docker, Linux, React, Next.js, Vue.js
-            \par
-      }
-      \vspace{-12pt}
-\fi
+% Bilingual research skills draft.
+% \ifdefined\cvResearch
+%       \section*{\cvText{Technical Skills}{Compétences techniques}}
+%       {\small
+%             \textbf{\cvText{Computer vision}{Vision par ordinateur}:}
+%             \cvText{3D reconstruction, monocular depth estimation, object detection (RTMDet/YOLO), dataset augmentation}
+%                   {Reconstruction 3D, estimation monoculaire de la profondeur, \\
+%                   \hspace*{1em}détection d’objets (RTMDet/YOLO), augmentation de données} \\
+%             \textbf{\cvText{Languages}{Langages}:} Python, C++, Rust \\
+%             \textbf{\cvText{Libraries}{Bibliothèques}:} PyTorch, Matrox Imaging Library \\
+%             \textbf{\cvText{Graphics}{Infographie}:}
+%             \cvText{Geometry processing, signed distance fields (SDFs), Monte Carlo path tracing}
+%                   {Traitement géométrique, champs de distance signée (SDF), tracé de chemins Monte-Carlo} \\
+%             \textbf{\cvText{GPU and parallel computing}{Calcul GPU et parallèle}:}
+%             \cvText{CUDA C++, GPU kernels, Rayon}{CUDA C++, noyaux GPU, Rayon}
+%             \par
+%       }
+%       \vspace{-12pt}
+% \fi
 
 % \ifdefined\cvEngineering
 % \section*{Skills}
@@ -165,10 +163,11 @@ right=0.5in]{geometry}              % specify right page margin
             de données de codes-barres (\textbf{Python}, \textbf{C++}, Matrox Imaging Library) générant des
             fichiers de test et évaluant des modèles et algorithmes d’IA. Coûts divisés par 15.}
       \item \cvText{Captured real-world hazmat label data, built and augmented a dataset, and
-            trained an \textbf{RTMDet/YOLO} model to accurately recognize labels in video
-            feeds with 98.2\% accuracy.}{Collecte d’images d’étiquettes de matières dangereuses en conditions
-            réelles, création et augmentation du jeu de données, et entraînement d’un modèle \textbf{RTMDet/YOLO}
-            avec 98,2~\% de bonnes prédictions sur des flux vidéo.}
+            trained an \textbf{RTMDet/YOLO} \ifdefined\cvResearch \mbox{object detection} \fi model to
+            accurately recognize labels in video feeds with 98.2\% accuracy.}{Collecte d’images d’étiquettes
+            de matières dangereuses en conditions réelles, création et augmentation du jeu de données,
+            et entraînement d’un modèle de détection d’objets \textbf{RTMDet/YOLO} avec 98,2~\% de bonnes
+            prédictions sur des flux vidéo.}
 \end{itemize}
 
 \cvDatedEntry{\textbf{\cvText{Analyst Programmer}{Analyste-programmeur},}
@@ -215,8 +214,6 @@ right=0.5in]{geometry}              % specify right page margin
             Gestion de bases de données en conteneurs avec \textbf{Docker} et \textbf{Azure}.}
 \end{itemize}
 
-\vspace{-18.5pt}
-
 \newcommand{\cvLeadership}{%
       \section*{\cvText{Leadership}{Engagement}}
       \cvDatedEntry{\textbf{\cvText{SWE Representative Administrator}{Administrateur et représentant du génie logiciel},}
@@ -238,7 +235,6 @@ right=0.5in]{geometry}              % specify right page margin
                   activities (ING150, PHY332, PHY335)}{Tutorat en laboratoires de physique mécanique, électrique
                   et optique (ING150, PHY332 et PHY335).}
       \end{itemize}
-      \vspace{-18.5pt}
 }
 
 %\textbf{Scout Leader,} {274e groupe scout St-Ephrem} -- Laval, Qc \hfill September 2007 -- December 2023 \\
@@ -327,8 +323,6 @@ $|$ \emph{Rust, Python, Blender}
 %   \item \textbf{Mac Setup:} Book that gives step by step instructions on setting up developer environment on Mac OS
 % \end{itemize}
 
-\vspace{-18.5pt}
-
 \ifdefined\cvResearch
       \cvLeadership
 \fi
@@ -339,9 +333,6 @@ $|$ \emph{Rust, Python, Blender}
       \cvDatedEntry{\textbf{\cvText{École de Technologie Supérieure (ÉTS)}{ÉTS}} --
             \cvText{PhD in Computer Vision \& Graphics}{Doctorat en génie -- vision par ordinateur et infographie}}
             {\cvText{December 2028 (expected)}{décembre 2028 (prévu)}} \\
-      \textbf{\cvText{DGA1032 project}{Projet DGA1032}:}
-      \cvText{Text-to-3D prototype with Stable Diffusion, score distillation sampling (SDS), and DMTet.}
-            {Prototype 3D guidé par le texte avec Stable Diffusion, distillation de score (SDS) et DMTet.} \\
 \fi
 \ifdefined\cvEngineering
       \cvDatedEntry{\textbf{École de Technologie Supérieure (ÉTS)} -- M.Sc.A in Information Technology Engineering}
@@ -349,23 +340,29 @@ $|$ \emph{Rust, Python, Blender}
 \fi
 \cvDatedEntry{\textbf{\cvText{École de Technologie Supérieure}{École de technologie supérieure} (ÉTS)} --
       \cvText{B.Eng. in Software Engineering}{Baccalauréat en génie logiciel}}{\cvText{August}{août} 2024}
-\ifdefined\cvResearch
-      \\
-      \textbf{\href{https://wylliamcantincharawi.dev/projects/numerical-simulation}
-            {\cvText{C++ coursework}{Projet de cours en C++}}:}
-      \cvText{Linear algebra library and mass--spring simulation with implicit Euler and Cholesky.}
-            {Bibliothèque d’algèbre linéaire et simulation masse-ressort (Euler implicite, Cholesky).}
-\fi
+% \ifdefined\cvResearch
+%       \\
+%       \textbf{\href{https://wylliamcantincharawi.dev/projects/numerical-simulation}
+%             {\cvText{C++ coursework}{Projet de cours en C++}}:}
+%       \cvText{Linear algebra library and mass--spring simulation with implicit Euler and Cholesky.}
+%             {Bibliothèque d’algèbre linéaire et simulation masse-ressort (Euler implicite, Cholesky).}
+% \fi
+\section*{\cvText{Awards}{Prix et bourses}}
+{\small
+      \begin{tabular}{@{}p{.5\linewidth}@{}p{.5\linewidth}@{}}
+            \cvText{Full PhD funding}{Financement intégral du doctorat} (\cvText{\$180,000}{180\,000~\$}) &
+            % Institutional | Communication | ÉTS | 2026/03 - 2026/03
+            Rayonnement de la recherche (\cvText{\$1,000}{1\,000~\$}) \\
+            % Institutional | Research | ÉTS | 2024/05 - 2024/12
+            \cvText{Japan Mobility Scholarship}{Bourse de mobilité au Japon} (\cvText{\$14,000}{14\,000~\$}) &
+            % National | Research | ÉTS | 2024/05 - 2024/08
+            \cvText{NSERC USRA}{BRPC du CRSNG} (\cvText{\$6,000}{6\,000~\$}) \\
+            % Institutional | Leadership | Loto-Québec and ÉTS | 2022/04 - 2022/04
+            \cvText{Loto-Québec Scholarship}{Bourse Loto-Québec} (\cvText{\$3,000}{3\,000~\$}) &
+            % Institutional | Academic | ÉTS | 2020/09 - 2020/09
+            \cvText{ÉTS Entrance Scholarship}{Bourse d’admission de l’ÉTS} (\cvText{\$2,500}{2\,500~\$})
+      \end{tabular}
+      \par
+}
 
 \end{document}
-
-
-  %-----------AWARDS & CLASSES-----------
-  % \section{Awards \& Classes}
-  %  \begin{itemize}[leftmargin=0.15in, label={}]
-  %     \small{\item{
-  %      \textbf{Classes}{:Deep learning, Deep learning for computer vision, Advanced machine learning, Intelligent systems and algorithm} \\
-  %      \textbf{Awards}{:Full M.SC.A + PhD funding, Rayonnement de la recherche ,NSERC - Undergraduate Student Research Awards, ÉTS Mobility Scholarship x2, Loto-Québec Scholarship, ÉTS Entrance Scholarship } \\
-  
-  %     }}
-  %  \end{itemize}
