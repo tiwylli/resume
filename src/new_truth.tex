@@ -27,6 +27,9 @@ right=0.5in]{geometry}              % specify right page margin
       #1\hfill\mbox{#2}%
       \EndAccSupp{}%
 }
+\ifdefined\cvResearch
+      \linespread{0.96}
+\fi
 \raggedright                        % disable text justification
 \pagestyle{empty}                   % disable page numbering
 
@@ -39,7 +42,7 @@ right=0.5in]{geometry}              % specify right page margin
 
 % format bullet points: size, white space above and below, white space between bullets
 \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
-\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=\ifdefined\cvResearch 5.5pt\else 7pt\fi}
+\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=\ifdefined\cvResearch 4.5pt\else 7pt\fi}
 
 % resume starts here
 \begin{document}
@@ -61,9 +64,26 @@ right=0.5in]{geometry}              % specify right page margin
 
 \ifdefined\cvResearch
       \section*{\cvText{Technical Skills}{Compétences techniques}}
-      \cvText{Computer vision, 3D reconstruction, differentiable geometry}
-            {Vision par ordinateur, reconstruction 3D, géométrie différentiable}
-      \textbar{} Python, C++, CUDA, PyTorch
+      {\small
+            \textbf{\cvText{Languages}{Langages}:} Python, C++, Rust, Bash, TypeScript
+            \textbar{} \textbf{\cvText{Agentic AI workflows}{Flux de travail d’IA agentique}:} OpenAI Codex \\
+            \textbf{\cvText{Computer vision}{Vision}:}
+            \cvText{3D reconstruction, multi-view geometry, depth estimation, stereo vision, camera calibration}
+                  {Reconstruction 3D, géométrie multivue, estimation de profondeur, stéréovision, étalonnage de caméras} \\
+            \textbf{\cvText{Graphics}{Infographie}:}
+            \cvText{Differentiable rendering, geometry processing, surface reconstruction, implicit representations}
+                  {Rendu différentiable, traitement géométrique, reconstruction de surfaces, représentations implicites} \\
+            \textbf{\cvText{Machine learning}{Apprentissage automatique}:}
+            \cvText{Deep learning, vision transformers, diffusion models, generative modeling}
+                  {Apprentissage profond, transformeurs visuels, modèles de diffusion, modèles génératifs} \\
+            \textbf{\cvText{Scientific computing}{Calcul scientifique}:}
+            \cvText{Computational geometry, numerical optimization, GPU programming (CUDA), parallel computing}
+                  {Géométrie algorithmique, optimisation numérique, programmation GPU (CUDA), calcul parallèle} \\
+            \textbf{\cvText{Tools}{Outils}:}
+            PyTorch, OpenCV, Open3D, NumPy, SciPy, Blender, Git, Docker, Linux, React, Next.js, Vue.js
+            \par
+      }
+      \vspace{-12pt}
 \fi
 
 % \ifdefined\cvEngineering
@@ -248,22 +268,26 @@ right=0.5in]{geometry}              % specify right page margin
 \textbf{Voronoify} $|$ \emph{Python, CUDA C++, Rust} \hfill \href{https://github.com/tiwylli/voronoify}{github.com/tiwylli/voronoify} \\
 \vspace{-9pt}
 \begin{itemize}
-      \item \cvText{Engineered multiple high-performance implementations of a Voronoi image
-            generator, targeting CPU, multi-core CPU, and GPU architectures to analyze
-            performance trade-offs.}{Conception de plusieurs versions à hautes performances d’un générateur
-            d’images de Voronoï pour comparer les compromis entre processeurs monocœurs, multicœurs et GPU.}
-      \item \cvText{Developed a native CUDA C++ solution using the Jump Flooding Algorithm (JFA)
-            for labeling and a custom parallel reduction kernel for color averaging,
-            eliminating host-device transfer bottlenecks.}{Solution native C++ avec CUDA : étiquetage par
-            Jump Flooding Algorithm (JFA) et moyennes de couleurs par noyau de réduction parallèle sur mesure,
-            sans goulot d’étranglement des transferts hôte-GPU.}
-      \ifdefined\cvEngineering
-      \item Built a memory-safe, parallel version in Rust with Rayon, providing an
-            alternative for systems without a GPU. \fi
+      \ifdefined\cvResearch
+            \item \cvText{Benchmarked CPU and GPU Voronoi generators. Used Rust/Rayon for CPU parallelism
+                  and CUDA Jump Flooding and parallel reduction to remove host-device transfer bottlenecks.}
+                  {Comparaison de générateurs de Voronoï sur CPU et GPU. Parallélisme CPU en Rust/Rayon,
+                  Jump Flooding et réduction parallèle en CUDA pour éviter les goulots d’étranglement hôte-GPU.}
+      \else
+            \item Engineered multiple high-performance implementations of a Voronoi image generator,
+                  targeting CPU, multi-core CPU, and GPU architectures to analyze performance trade-offs.
+            \item Developed a native CUDA C++ solution using the Jump Flooding Algorithm (JFA) for labeling
+                  and a custom parallel reduction kernel for color averaging, eliminating host-device
+                  transfer bottlenecks.
+            \item Built a memory-safe, parallel version in Rust with Rayon, providing an
+                  alternative for systems without a GPU.
+      \fi
 \end{itemize}
 
 \textbf{\cvText{Rendering Engine – Monte Carlo Path Tracer}{Moteur de rendu -- Tracé de chemins Monte-Carlo}}
-$|$ \emph{Rust, Python, Blender} \hfill \href{https://github.com/tiwylli/PBR-Engine}{github.com/tiwylli/PBR-Engine} \\
+$|$ \emph{Rust, Python, Blender}
+\hfill \href{https://github.com/tiwylli/PBR-Engine}{\ifdefined\cvResearch
+      \cvText{MTI870 coursework}{Projet de cours MTI870}\else github.com/tiwylli/PBR-Engine\fi} \\
 \vspace{-9pt}
 \begin{itemize}
       \item \cvText{Implemented a physically based Monte Carlo path tracer featuring Multiple
@@ -315,6 +339,9 @@ $|$ \emph{Rust, Python, Blender} \hfill \href{https://github.com/tiwylli/PBR-Eng
       \cvDatedEntry{\textbf{\cvText{École de Technologie Supérieure (ÉTS)}{ÉTS}} --
             \cvText{PhD in Computer Vision \& Graphics}{Doctorat en génie -- vision par ordinateur et infographie}}
             {\cvText{December 2028 (expected)}{décembre 2028 (prévu)}} \\
+      \textbf{\cvText{DGA1032 project}{Projet DGA1032}:}
+      \cvText{Text-to-3D prototype with Stable Diffusion, score distillation sampling (SDS), and DMTet.}
+            {Prototype 3D guidé par le texte avec Stable Diffusion, distillation de score (SDS) et DMTet.} \\
 \fi
 \ifdefined\cvEngineering
       \cvDatedEntry{\textbf{École de Technologie Supérieure (ÉTS)} -- M.Sc.A in Information Technology Engineering}
@@ -322,6 +349,13 @@ $|$ \emph{Rust, Python, Blender} \hfill \href{https://github.com/tiwylli/PBR-Eng
 \fi
 \cvDatedEntry{\textbf{\cvText{École de Technologie Supérieure}{École de technologie supérieure} (ÉTS)} --
       \cvText{B.Eng. in Software Engineering}{Baccalauréat en génie logiciel}}{\cvText{August}{août} 2024}
+\ifdefined\cvResearch
+      \\
+      \textbf{\href{https://wylliamcantincharawi.dev/projects/numerical-simulation}
+            {\cvText{C++ coursework}{Projet de cours en C++}}:}
+      \cvText{Linear algebra library and mass--spring simulation with implicit Euler and Cholesky.}
+            {Bibliothèque d’algèbre linéaire et simulation masse-ressort (Euler implicite, Cholesky).}
+\fi
 
 \end{document}
 
