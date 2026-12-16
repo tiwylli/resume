@@ -11,6 +11,7 @@ right=0.5in]{geometry}              % specify right page margin
 \usepackage[utf8]{inputenc}         % input encoding
 \usepackage{enumitem}               % enable lists for bullet points: itemize and \item
 \usepackage[hidelinks]{hyperref}    % format hyperlinks
+\usepackage{accsupp}                % give visually aligned entries a continuous text representation
 \usepackage{titlesec}               % enable section title customization
 \ifdefined\cvFrench
       \usepackage[acadian]{babel}
@@ -18,8 +19,14 @@ right=0.5in]{geometry}              % specify right page margin
       \hypersetup{pdflang={fr-CA}}
       \newcommand{\cvText}[2]{#2}
 \else
+      \hypersetup{pdflang={en}}
       \newcommand{\cvText}[2]{#1}
 \fi
+\newcommand{\cvDatedEntry}[2]{%
+      \BeginAccSupp{method=pdfstringdef,unicode,ActualText={#1\space\textbar{}\space#2}}%
+      #1\hfill\mbox{#2}%
+      \EndAccSupp{}%
+}
 \raggedright                        % disable text justification
 \pagestyle{empty}                   % disable page numbering
 
@@ -32,13 +39,13 @@ right=0.5in]{geometry}              % specify right page margin
 
 % format bullet points: size, white space above and below, white space between bullets
 \renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
-\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=\cvText{7pt}{5.5pt}}
+\setlist[itemize]{itemsep=-2pt, leftmargin=12pt, topsep=\ifdefined\cvResearch 5.5pt\else 7pt\fi}
 
 % resume starts here
 \begin{document}
 
 % name
-\centerline{\Huge Wylliam Cantin Charawi, P.Eng}
+\centerline{\Huge Wylliam Cantin Charawi, \cvText{P.Eng}{Ing.}}
 
 \vspace{5pt}
 
@@ -52,15 +59,12 @@ right=0.5in]{geometry}              % specify right page margin
 % \textbf{CAD:} Siemens NX, CATIA V5, SolidWorks \\
 % \textbf{Analysis:} Thermal Desktop, Abaqus, LS-DYNA, STAR-CCM+
 
-% \ifdefined\cvResearch
-% \section*{Skills}
-% \textbf{Geometry \& Reconstruction:} Differentiable CVT/DCCVT, Voronoi/Delaunay methods, Signed Distance Functions, Implicit Surface Mesh Extraction (MTets, Voromesh, DCCVT) \\
-% \textbf{Computer Vision:} Dataset generation, augmentation pipelines, YOLO/RTMDet, hazmat label detection, real-world vision systems \\
-% \textbf{Rendering \& Simulation:} Monte Carlo path tracing, BSDFs, Fresnel models, Multiple Importance Sampling (MIS) \\
-% \textbf{Programming:} Python, C++, CUDA, Rust, JavaScript \\
-% \textbf{HPC \& GPU Computing:} CUDA kernels, Jump Flooding Algorithm (JFA), parallel reduction, Rust Rayon parallelism \\
-% \textbf{Frameworks \& Tools:} PyTorch, Matrox Imaging Library, Git, Docker, VS Code
-% \fi
+\ifdefined\cvResearch
+      \section*{\cvText{Technical Skills}{Compétences techniques}}
+      \cvText{Computer vision, 3D reconstruction, differentiable geometry}
+            {Vision par ordinateur, reconstruction 3D, géométrie différentiable}
+      \textbar{} Python, C++, CUDA, PyTorch
+\fi
 
 % \ifdefined\cvEngineering
 % \section*{Skills}
@@ -110,28 +114,29 @@ right=0.5in]{geometry}              % specify right page margin
 \section*{\cvText{Experience}{Expérience}}
 
 \ifdefined\cvResearch
-      \textbf{\cvText{Computer Vision Research Developer}{Chercheur en vision par ordinateur},}
-      {Zebra Technologies} -- \cvText{Montreal}{Montréal}, QC
-      \hfill \cvText{Oct.}{oct.} 2025 -- \cvText{Present}{aujourd’hui} \\
+      \cvDatedEntry{\textbf{\cvText{Computer Vision Research Developer}{Chercheur en vision par ordinateur},}
+            Zebra Technologies -- \cvText{Montreal}{Montréal}, QC}
+            {\cvText{Oct.}{oct.} 2025 -- \cvText{Present}{aujourd’hui}} \\
       \vspace{-9pt}
       \begin{itemize}
-            \item \cvText{Researching MDE and 3D reconstruction for industrial applications using deep
-                  learning and computer vision.}{Recherche en vision par ordinateur et en apprentissage profond
-                  pour l’estimation monoculaire de la profondeur et la reconstruction 3D en milieu industriel.}
+            \item \cvText{Researching monocular depth estimation and 3D reconstruction for industrial applications.}
+                  {Recherche en estimation monoculaire de la profondeur et en reconstruction 3D industrielle.}
       \end{itemize}
 \fi
 
-\textbf{\cvText{Vision \& Graphics Researcher}{Chercheur en vision et infographie},}
-\cvText{CVG Kawasaki Lab, Kyushu University}{Labo CVG Kawasaki, Univ. de Kyushu} -- Fukuoka, JP
-\hfill \cvText{May}{mai} 2024 -- \cvText{Nov.}{nov.} 2025 \\
+\cvDatedEntry{\textbf{\cvText{Vision \& Graphics Researcher}{Chercheur en vision et infographie},}
+      \cvText{CVG Kawasaki Lab, Kyushu University}{Labo CVG Kawasaki, Univ. de Kyushu} -- Fukuoka, JP}
+      {\cvText{May}{mai} 2024 -- \cvText{Nov.}{nov.} 2025} \\
 \vspace{-9pt}
 \begin{itemize}
-      \item \cvText{Published \textbf{DCCVT} to International Conference on 3D Vision
-            (\textbf{3DV}).}{Publication de \textbf{DCCVT} à l’International Conference on 3D Vision (\textbf{3DV}).}
+      \item \cvText{Designed, implemented, and evaluated \textbf{DCCVT}, a differentiable 3D reconstruction
+            method in \textbf{PyTorch}.}{Conception, développement et évaluation de \textbf{DCCVT}
+            pour la reconstruction 3D différentiable (\textbf{PyTorch}).}
 \end{itemize}
 
-\textbf{\cvText{Computer Vision Research Developer}{Développeur R-D en vision par ordinateur},}
-{Zebra Technologies} -- \cvText{Montreal}{Montréal}, QC \hfill \cvText{May}{mai} 2023 -- \cvText{Aug.}{août} 2023 \\
+\cvDatedEntry{\textbf{\cvText{Computer Vision Research Developer}{Développeur R-D en vision par ordinateur},}
+      Zebra Technologies -- \cvText{Montreal}{Montréal}, QC}
+      {\cvText{May}{mai} 2023 -- \cvText{Aug.}{août} 2023} \\
 \vspace{-9pt}
 \begin{itemize}
       \item \cvText{Developed a \textbf{Python} pipeline tool to augment barcode datasets using
@@ -146,18 +151,23 @@ right=0.5in]{geometry}              % specify right page margin
             avec 98,2~\% de bonnes prédictions sur des flux vidéo.}
 \end{itemize}
 
-\textbf{\cvText{Analyst Programmer}{Analyste-programmeur},} {Loto-Québec (Technologies Nter)} -- \cvText{Montreal}{Montréal}, QC
-\hfill \cvText{Jan.}{janv.} 2022 -- \cvText{Apr.}{avr.} 2022 \\
+\cvDatedEntry{\textbf{\cvText{Analyst Programmer}{Analyste-programmeur},}
+      Loto-Québec (Technologies Nter) -- \cvText{Montreal}{Montréal}, QC}
+      {\cvText{Jan.}{janv.} 2022 -- \cvText{Apr.}{avr.} 2022} \\
 \vspace{-9pt}
 \begin{itemize}
-      \item \cvText{Developed and improved the performance of several \textbf{Vue.js} components,
-            resulting in a fluid and responsive UI.}{Développement et optimisation de composants \textbf{Vue.js}
-            pour une interface fluide et adaptative.}
-      \item \cvText{Proposed a \textbf{Bootstrap} and \textbf{CSS} typography solution, resulting
-            in a responsive and dynamic UX.}{Typographie proposée avec \textbf{Bootstrap} et \textbf{CSS}
-            pour une expérience Web dynamique et adaptative.}
-      \item \cvText{Implemented improvements to Agile practices within the team, leading to the
-            adoption of story points.}{Amélioration des pratiques agiles de l’équipe, qui a adopté les points d’effort.}
+      \ifdefined\cvResearch
+            \item \cvText{Built and optimized \textbf{Vue.js} components and proposed responsive typography
+                  with \textbf{Bootstrap} and \textbf{CSS}.}{Composants \textbf{Vue.js} développés et optimisés,
+                  typographie adaptative proposée (\textbf{Bootstrap/CSS}).}
+      \else
+            \item Developed and improved the performance of several \textbf{Vue.js} components,
+                  resulting in a fluid and responsive UI.
+            \item Proposed a \textbf{Bootstrap} and \textbf{CSS} typography solution, resulting
+                  in a responsive and dynamic UX.
+            \item Implemented improvements to Agile practices within the team, leading to the
+                  adoption of story points.
+      \fi
 \end{itemize}
 
 % \ifdefined\cvEngineering
@@ -173,9 +183,9 @@ right=0.5in]{geometry}              % specify right page margin
 %       \end{itemize}
 % \fi
 
-\textbf{\cvText{Junior Developer}{Développeur junior},}
-{Vokeso (\cvText{Gold Microsoft Partner}{partenaire Microsoft Gold})} -- \cvText{Montreal}{Montréal}, QC
-\hfill \cvText{May}{mai} 2021 -- \cvText{Aug.}{août} 2021 \\
+\cvDatedEntry{\textbf{\cvText{Junior Developer}{Développeur junior},}
+      Vokeso (\cvText{Gold Microsoft Partner}{partenaire Microsoft Gold}) -- \cvText{Montreal}{Montréal}, QC}
+      {\cvText{May}{mai} 2021 -- \cvText{Aug.}{août} 2021} \\
 \vspace{-9pt}
 \begin{itemize}
       \item \cvText{Developed Dynamics 365 extensions (\textbf{C/AL}) and a full-stack web
@@ -187,27 +197,29 @@ right=0.5in]{geometry}              % specify right page margin
 
 \vspace{-18.5pt}
 
-\section*{\cvText{Leadership}{Engagement}}
-\textbf{\cvText{SWE Representative Administrator}{Administrateur et représentant du génie logiciel},}
-\cvText{Association Étudiante ÉTS}{AÉÉTS} -- \cvText{Montreal}{Montréal}, QC
-\hfill \cvText{Sept.}{sept.} 2021 -- \cvText{May}{mai} 2024 \\
-\vspace{-9pt}
-\begin{itemize}
-      \item \cvText{Sat on AÉÉTS board of directors, managing a 1M\$ budget and organized
-            activities for SWE students}{Participation au conseil d’administration de l’Association étudiante
-            de l’ÉTS, gestion d’un budget de 1~M\$ et organisation d’activités pour la communauté étudiante
-            en génie logiciel.}
-\end{itemize}
+\newcommand{\cvLeadership}{%
+      \section*{\cvText{Leadership}{Engagement}}
+      \cvDatedEntry{\textbf{\cvText{SWE Representative Administrator}{Administrateur et représentant du génie logiciel},}
+            \cvText{Association Étudiante ÉTS}{AÉÉTS} -- \cvText{Montreal}{Montréal}, QC}
+            {\cvText{Sept.}{sept.} 2021 -- \cvText{May}{mai} 2024} \\
+      \vspace{-9pt}
+      \begin{itemize}
+            \item \cvText{Sat on AÉÉTS board of directors, managing a 1M\$ budget and organized
+                  activities for SWE students}{Participation au conseil d’administration de l’Association étudiante
+                  de l’ÉTS, gestion d’un budget de 1~M\$ et organisation d’activités pour la communauté étudiante
+                  en génie logiciel.}
+      \end{itemize}
 
-\textbf{\cvText{Technology Application Technician}{Technicien en applications technologiques},}
-{ÉTS} -- \cvText{Montreal}{Montréal}, QC
-\hfill \cvText{Sept.}{sept.} 2021 -- \cvText{May}{mai} 2024 \\
-\vspace{-9pt}
-\begin{itemize}
-      \item \cvText{Tutored students for their mechanical, electrical and optical physics lab
-            activities (ING150, PHY332, PHY335)}{Tutorat en laboratoires de physique mécanique, électrique
-            et optique (ING150, PHY332 et PHY335).}
-\end{itemize}
+      \cvDatedEntry{\textbf{\cvText{Technology Application Technician}{Technicien en applications technologiques},}
+            ÉTS -- \cvText{Montreal}{Montréal}, QC}{\cvText{Sept.}{sept.} 2021 -- \cvText{May}{mai} 2024} \\
+      \vspace{-9pt}
+      \begin{itemize}
+            \item \cvText{Tutored students for their mechanical, electrical and optical physics lab
+                  activities (ING150, PHY332, PHY335)}{Tutorat en laboratoires de physique mécanique, électrique
+                  et optique (ING150, PHY332 et PHY335).}
+      \end{itemize}
+      \vspace{-18.5pt}
+}
 
 %\textbf{Scout Leader,} {274e groupe scout St-Ephrem} -- Laval, Qc \hfill September 2007 -- December 2023 \\
 %\vspace{-9pt}
@@ -215,19 +227,22 @@ right=0.5in]{geometry}              % specify right page margin
 %  \item Organized fundraisers, educational activities and camps for kids
 %\end{itemize}
 
-\vspace{-18.5pt}
+\ifdefined\cvEngineering
+      \cvLeadership
+\fi
 
 % projects section
 \section*{\cvText{Publications \& Projects}{Publications et projets}}
-\textbf{DCCVT: Differentiable Clipped Centroidal Voronoi Tessellation} $|$ \emph{\cvText{Pytorch}{PyTorch}}
-\hfill \href{https://github.com/tiwylli/DCCVT}{github.com/tiwylli/DCCVT} \\
+\textbf{DCCVT: Differentiable Clipped Centroidal Voronoi Tessellation}
+\hfill \href{https://arxiv.org/abs/2601.13603}{\cvText{Paper}{Article}} $|$
+\href{https://github.com/tiwylli/DCCVT}{Code} \\
 \vspace{-9pt}
 \begin{itemize}
-      \item \cvText{Novel framework for paving Voronoi diagrams with differentiable clipped
-            centroids to extract high-quality meshes from SDF using \textbf{PyTorch},
-            outperforming SotA marching tetrahedra and Voronoi-based methods.}{Maillages de haute qualité
-            extraits de champs de distance signée (\textbf{PyTorch}) par pavage de Voronoï à centroïdes
-            tronqués différentiables, surpassant les méthodes à tétraèdres progressifs ou à base de Voronoï.}
+      \item \cvText{\textbf{First author, 3DV 2026}. Reduced squared Chamfer distance by \textbf{61\%}
+            versus uniform-grid Marching Tetrahedra on 31 Thingi32 meshes, with matched site counts and
+            converged SDF initialization.}{\textbf{Premier auteur, 3DV 2026}. Distance de Chamfer au carré réduite
+            de \textbf{61~\%} face à Marching Tetrahedra (grille uniforme) sur 31 maillages Thingi32,
+            à nombre de sites égal et avec une initialisation SDF convergée.}
 \end{itemize}
 
 \textbf{Voronoify} $|$ \emph{Python, CUDA C++, Rust} \hfill \href{https://github.com/tiwylli/voronoify}{github.com/tiwylli/voronoify} \\
@@ -290,18 +305,23 @@ $|$ \emph{Rust, Python, Blender} \hfill \href{https://github.com/tiwylli/PBR-Eng
 
 \vspace{-18.5pt}
 
+\ifdefined\cvResearch
+      \cvLeadership
+\fi
+
 % education section
 \section*{\cvText{Education}{Formation}}
 \ifdefined\cvResearch
-      \textbf{\cvText{École de Technologie Supérieure (ÉTS)}{ÉTS}} --
-      \cvText{PhD in Computer Vision \& Graphics}{Doctorat en génie -- vision par ordinateur et infographie}
-      \hfill \cvText{December 2028}{prév. déc. 2028} \\
+      \cvDatedEntry{\textbf{\cvText{École de Technologie Supérieure (ÉTS)}{ÉTS}} --
+            \cvText{PhD in Computer Vision \& Graphics}{Doctorat en génie -- vision par ordinateur et infographie}}
+            {\cvText{December 2028 (expected)}{décembre 2028 (prévu)}} \\
 \fi
 \ifdefined\cvEngineering
-      \textbf{École de Technologie Supérieure (ÉTS)} -- M.Sc.A in Information Technology Engineering \hfill December 2025 \\
+      \cvDatedEntry{\textbf{École de Technologie Supérieure (ÉTS)} -- M.Sc.A in Information Technology Engineering}
+            {December 2025} \\
 \fi
-\textbf{\cvText{École de Technologie Supérieure}{École de technologie supérieure} (ÉTS)} --
-\cvText{B.Eng. in Software Engineering}{Baccalauréat en génie logiciel} \hfill \cvText{August}{août} 2024
+\cvDatedEntry{\textbf{\cvText{École de Technologie Supérieure}{École de technologie supérieure} (ÉTS)} --
+      \cvText{B.Eng. in Software Engineering}{Baccalauréat en génie logiciel}}{\cvText{August}{août} 2024}
 
 \end{document}
 
